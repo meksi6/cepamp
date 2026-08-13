@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>CepAmp — Support</title>
+</head>
+<body>
+<style>
+  :root {
+    --ground:   #f6f8f6;
+    --surface:  #ffffff;
+    --line:     #e0e5e1;
+    --ink:      #151a17;
+    --muted:    #5a655e;
+    --accent:   #00873f;
+    --lcd-bg:   #08120b;
+    --lcd-ink:  #35e07d;
+    --radius:   14px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:  #0b0e0c;
+      --surface: #141917;
+      --line:    #262e29;
+      --ink:     #e4eae6;
+      --muted:   #96a19a;
+      --accent:  #3ddc84;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:  #0b0e0c;
+    --surface: #141917;
+    --line:    #262e29;
+    --ink:     #e4eae6;
+    --muted:   #96a19a;
+    --accent:  #3ddc84;
+  }
+  :root[data-theme="light"] {
+    --ground:  #f6f8f6;
+    --surface: #ffffff;
+    --line:    #e0e5e1;
+    --ink:     #151a17;
+    --muted:   #5a655e;
+    --accent:  #00873f;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 3rem 1.4rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .lcd {
+    background: var(--lcd-bg);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    border: 1px solid #1d3527;
+  }
+  .lcd svg { width: 30px; height: 30px; flex: 0 0 auto; }
+  .lcd-name {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.34em;
+    color: var(--lcd-ink);
+    text-transform: uppercase;
+  }
+  .lcd-sub {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #4e8a66;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+  .lang {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--lcd-ink);
+    text-decoration: none;
+    border: 1px solid #23533a;
+    padding: 0.32rem 0.62rem;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .lang:hover { background: #12281b; }
+  .lang:focus-visible { outline: 2px solid var(--lcd-ink); outline-offset: 2px; }
+
+  h1 {
+    font-size: clamp(1.7rem, 5vw, 2.1rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0.6rem 0 0.3rem;
+    text-wrap: balance;
+  }
+  .tagline { margin: 0; color: var(--muted); }
+
+  .contact {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.3rem;
+    margin: 0;
+  }
+
+  section { display: flex; flex-direction: column; gap: 0.5rem; }
+  h2 { font-size: 1.02rem; margin: 0.9rem 0 0; }
+  p { margin: 0; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* Müzik ekleme yolları — üç eşdeğer seçenek, sıralı adım değil */
+  .routes { display: flex; flex-direction: column; gap: 0.7rem; margin: 0.3rem 0 0; }
+  .route {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.95rem 1.15rem;
+  }
+  .route-title {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .route p { color: var(--muted); font-size: 0.94rem; }
+
+  .formats {
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    word-spacing: 0.3em;
+  }
+
+  /* Ekran görüntüleri: dar ekranda yana kayan şerit, sayfa gövdesi kaymaz */
+  .shots {
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    padding-bottom: 0.7rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shot {
+    flex: 0 0 auto;
+    width: 186px;
+    margin: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .shot img {
+    width: 100%;
+    display: block;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: #000;
+  }
+  .shot figcaption {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .qa { display: flex; flex-direction: column; gap: 1rem; }
+  .qa div { display: flex; flex-direction: column; gap: 0.2rem; }
+  .q { font-weight: 600; }
+  .a { color: var(--muted); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 1.1rem;
+    margin-top: 1.2rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+</style>
+
+<div class="page">
+
+  <div class="lcd">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#78ffaa"/><stop offset="1" stop-color="#00b25a"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#ng)">
+        <ellipse cx="30" cy="72" rx="15" ry="11"/>
+        <ellipse cx="73" cy="78" rx="15" ry="11"/>
+        <rect x="39" y="22" width="6" height="50"/>
+        <rect x="82" y="28" width="6" height="50"/>
+        <path d="M39 22 L88 28 L88 45 L39 39 Z"/>
+      </g>
+    </svg>
+    <div>
+      <div class="lcd-name">CepAmp</div>
+      <div class="lcd-sub">SUPPORT</div>
+    </div>
+    <a class="lang" href="index.html" hreflang="tr">TURKCE</a>
+  </div>
+
+  <div>
+    <h1>Help &amp; Support</h1>
+    <p class="tagline">
+      CepAmp is a simple music player for the audio files you already own.
+      No subscription, no ads, and no internet connection.
+    </p>
+  </div>
+
+  <section>
+    <div class="shots">
+      <figure class="shot">
+        <img src="ekran/1-sarkilar.png" alt="CepAmp song list screen" loading="lazy">
+        <figcaption>Every song in one list</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="ekran/2-calar.png" alt="CepAmp player screen with spectrum display" loading="lazy">
+        <figcaption>LCD panel and spectrum</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="ekran/3-klasorler.png" alt="CepAmp folders screen" loading="lazy">
+        <figcaption>Organize with folders</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="ekran/4-klasor-icerik.png" alt="CepAmp folder contents screen" loading="lazy">
+        <figcaption>Play all or shuffle</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="ekran/5-muzik-ekleme.png" alt="CepAmp add music screen" loading="lazy">
+        <figcaption>Adding music is easy</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <p class="contact">
+    <strong>Need help?</strong><br>
+    For bug reports and suggestions:
+    <a href="mailto:meksi6@gmail.com">meksi6@gmail.com</a><br>
+    <span class="a">Replies usually arrive within a few days.</span>
+  </p>
+
+  <section>
+    <h2>How do I add music?</h2>
+    <p class="a">Any of these three ways &mdash; whichever suits you.</p>
+    <div class="routes">
+      <div class="route">
+        <span class="route-title">From the share sheet</span>
+        <p>Tap an audio file in WhatsApp, Telegram or your email,
+           open the share sheet and choose CepAmp.</p>
+      </div>
+      <div class="route">
+        <span class="route-title">From the Files app</span>
+        <p>Save the file first with Share &rarr; Save to Files,
+           then pick it with the + button in CepAmp.</p>
+      </div>
+      <div class="route">
+        <span class="route-title">From your computer</span>
+        <p>Connect your iPhone to a Mac or PC, open the file sharing
+           section in Finder, select CepAmp and drag your music in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Supported file types</h2>
+    <p class="formats">MP3 &nbsp;M4A &nbsp;AAC &nbsp;WAV &nbsp;AIFF &nbsp;FLAC &nbsp;CAF</p>
+    <p class="a">
+      Title, artist, album and cover art are read automatically when the file
+      carries those tags.
+    </p>
+  </section>
+
+  <section>
+    <h2>Frequently asked</h2>
+    <div class="qa">
+      <div>
+        <span class="q">Where are my songs stored?</span>
+        <span class="a">In the app's own folder. You can also browse them in the
+          Files app under On My iPhone &rarr; CepAmp &rarr; Muzik.</span>
+      </div>
+      <div>
+        <span class="q">What happens if I delete the app?</span>
+        <span class="a">Your songs are removed along with it. Keep a backup of
+          anything important somewhere else.</span>
+      </div>
+      <div>
+        <span class="q">Does music keep playing in the background?</span>
+        <span class="a">Yes. Playback continues when you leave the app or lock your
+          phone, and you can control it from the Lock Screen and your headphones.</span>
+      </div>
+      <div>
+        <span class="q">Can I download music with this app?</span>
+        <span class="a">No. CepAmp is a music player, not a downloader or a streaming
+          service. It is built to play audio files you already have.</span>
+      </div>
+      <div>
+        <span class="q">How do I delete a song?</span>
+        <span class="a">Swipe the row left in the song list and choose Delete.
+          To take a song out of a folder, swipe it left inside that folder &mdash;
+          the song stays in your library.</span>
+      </div>
+      <div>
+        <span class="q">How do I create a folder?</span>
+        <span class="a">On the Folders tab, tap the folder button at the top right and
+          give it a name. Then use the + inside the folder to add songs from your library.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Privacy</h2>
+    <p class="a">
+      CepAmp collects no personal data and never connects to the internet.
+      Details are on the <a href="privacy.html">privacy policy</a> page.
+    </p>
+  </section>
+
+  <footer>&copy; 2026 Mahmut Eksi &middot; meksi6@gmail.com &middot; <a href="privacy.html">Privacy policy</a></footer>
+
+</div>
+</body>
+</html>

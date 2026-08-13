@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>CepAmp — Gizlilik Politikası</title>
+</head>
+<body>
+<style>
+  :root {
+    --ground:   #f6f8f6;
+    --surface:  #ffffff;
+    --line:     #e0e5e1;
+    --ink:      #151a17;
+    --muted:    #5a655e;
+    --accent:   #00873f;
+    --lcd-bg:   #08120b;
+    --lcd-ink:  #35e07d;
+    --radius:   14px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:  #0b0e0c;
+      --surface: #141917;
+      --line:    #262e29;
+      --ink:     #e4eae6;
+      --muted:   #96a19a;
+      --accent:  #3ddc84;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:  #0b0e0c;
+    --surface: #141917;
+    --line:    #262e29;
+    --ink:     #e4eae6;
+    --muted:   #96a19a;
+    --accent:  #3ddc84;
+  }
+  :root[data-theme="light"] {
+    --ground:  #f6f8f6;
+    --surface: #ffffff;
+    --line:    #e0e5e1;
+    --ink:     #151a17;
+    --muted:   #5a655e;
+    --accent:  #00873f;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 3rem 1.4rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  /* Uygulamanın LCD panelini andıran başlık şeridi */
+  .lcd {
+    background: var(--lcd-bg);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    border: 1px solid #1d3527;
+  }
+  .lcd svg { width: 30px; height: 30px; flex: 0 0 auto; }
+  .lcd-name {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.34em;
+    color: var(--lcd-ink);
+    text-transform: uppercase;
+  }
+  .lcd-sub {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #4e8a66;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+  .lang {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--lcd-ink);
+    text-decoration: none;
+    border: 1px solid #23533a;
+    padding: 0.32rem 0.62rem;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .lang:hover { background: #12281b; }
+  .lang:focus-visible { outline: 2px solid var(--lcd-ink); outline-offset: 2px; }
+
+  h1 {
+    font-size: clamp(1.7rem, 5vw, 2.1rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0.6rem 0 0;
+    text-wrap: balance;
+  }
+  .stamp {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+
+  .lede {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.3rem;
+    margin: 0;
+  }
+  .lede strong { color: var(--accent); }
+
+  section { display: flex; flex-direction: column; gap: 0.5rem; }
+  h2 {
+    font-size: 1.02rem;
+    letter-spacing: 0.01em;
+    margin: 0.9rem 0 0;
+  }
+  p { margin: 0; color: var(--ink); }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 1.1rem;
+    margin-top: 1.2rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+</style>
+
+<div class="page">
+
+  <div class="lcd">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#78ffaa"/><stop offset="1" stop-color="#00b25a"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#ng)">
+        <ellipse cx="30" cy="72" rx="15" ry="11"/>
+        <ellipse cx="73" cy="78" rx="15" ry="11"/>
+        <rect x="39" y="22" width="6" height="50"/>
+        <rect x="82" y="28" width="6" height="50"/>
+        <path d="M39 22 L88 28 L88 45 L39 39 Z"/>
+      </g>
+    </svg>
+    <div>
+      <div class="lcd-name">CepAmp</div>
+      <div class="lcd-sub">GIZLILIK POLITIKASI</div>
+    </div>
+    <a class="lang" href="privacy.html" hreflang="en">ENGLISH</a>
+  </div>
+
+  <div>
+    <h1>Gizlilik Politikası</h1>
+    <p class="stamp">Son güncelleme: 13 Ağustos 2026</p>
+  </div>
+
+  <p class="lede">
+    <strong>Özetle:</strong> CepAmp hiçbir kişisel veri toplamaz, saklamaz veya paylaşmaz.
+    Uygulama internete hiç bağlanmaz. Müzikleriniz yalnızca kendi cihazınızda kalır.
+  </p>
+
+  <section>
+    <h2>Toplanan veriler</h2>
+    <p>
+      CepAmp hiçbir kişisel veri toplamaz. Uygulamada hesap oluşturma, giriş yapma veya
+      kişisel bilgi girme adımı yoktur. Kullanım istatistiği, analiz aracı, reklam ağı
+      veya izleme teknolojisi içermez.
+    </p>
+  </section>
+
+  <section>
+    <h2>İnternet bağlantısı</h2>
+    <p>
+      CepAmp herhangi bir sunucuya bağlanmaz ve internet erişimi kullanmaz.
+      Cihazınızdan dışarı hiçbir veri gönderilmez.
+    </p>
+  </section>
+
+  <section>
+    <h2>Müzik dosyalarınız</h2>
+    <p>
+      Uygulamaya eklediğiniz ses dosyaları yalnızca cihazınızın kendi depolama alanında,
+      uygulamanın korumalı klasöründe tutulur. Bu dosyalara yalnızca siz erişebilirsiniz.
+      Dosyalar hiçbir yere yüklenmez, kopyalanmaz veya paylaşılmaz.
+    </p>
+    <p class="muted">
+      Uygulamayı cihazınızdan sildiğinizde, eklediğiniz müzik dosyaları da uygulamayla
+      birlikte silinir.
+    </p>
+  </section>
+
+  <section>
+    <h2>Cihaz izinleri</h2>
+    <p>
+      CepAmp yalnızca sizin seçtiğiniz dosyalara erişir. Bir dosya eklemek istediğinizde
+      açılan seçici üzerinden yalnızca işaretlediğiniz dosyalar uygulamaya kopyalanır.
+      Uygulama; kişilerinize, fotoğraflarınıza, konumunuza, mikrofonunuza veya kameranıza
+      erişmez.
+    </p>
+  </section>
+
+  <section>
+    <h2>Üçüncü taraf hizmetler</h2>
+    <p>
+      CepAmp hiçbir üçüncü taraf hizmeti, reklam ağı veya analiz aracı kullanmaz.
+      Uygulama içinde hiçbir üçüncü tarafa veri aktarılmaz.
+    </p>
+  </section>
+
+  <section>
+    <h2>Çocukların gizliliği</h2>
+    <p>
+      CepAmp hiç kimseden veri toplamadığı için çocuklardan da veri toplamaz.
+      Uygulama her yaş için uygundur.
+    </p>
+  </section>
+
+  <section>
+    <h2>Değişiklikler</h2>
+    <p>
+      Bu politika güncellenirse, güncel sürüm bu sayfada yayımlanır ve yukarıdaki tarih
+      bilgisi değiştirilir.
+    </p>
+  </section>
+
+  <section>
+    <h2>İletişim</h2>
+    <p>
+      Gizlilikle ilgili sorularınız için:
+      <a href="mailto:meksi6@gmail.com">meksi6@gmail.com</a>
+    </p>
+  </section>
+
+  <footer>© 2026 Mahmut Ekşi · <a href="index.html">Destek sayfası</a></footer>
+
+</div>
+</body>
+</html>
